@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /expert
+Disallow: /dashboard
+Disallow: /api/
+
+Sitemap: https://hu-ir.ir/sitemap.xml

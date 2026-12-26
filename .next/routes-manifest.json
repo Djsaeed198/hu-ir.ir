@@ -1,0 +1,387 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/hungary/budapest",
+      "destination": "/hungary/cities/budapest",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/hungary/budapest(?:/)?$"
+    },
+    {
+      "source": "/hungary/debrecen",
+      "destination": "/hungary/cities/debrecen",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/hungary/debrecen(?:/)?$"
+    },
+    {
+      "source": "/hungary/szeged",
+      "destination": "/hungary/cities/szeged",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/hungary/szeged(?:/)?$"
+    },
+    {
+      "source": "/hungary/pecs",
+      "destination": "/hungary/cities/pecs",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/hungary/pecs(?:/)?$"
+    },
+    {
+      "source": "/hungary/gyor",
+      "destination": "/hungary/cities/gyor",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/hungary/gyor(?:/)?$"
+    },
+    {
+      "source": "/services/work-immigration",
+      "destination": "/services/work-permit",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/work-immigration(?:/)?$"
+    },
+    {
+      "source": "/services/study-immigration",
+      "destination": "/services/study-admission",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/study-immigration(?:/)?$"
+    },
+    {
+      "source": "/services/permanent-residence",
+      "destination": "/services/citizenship",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/permanent-residence(?:/)?$"
+    },
+    {
+      "source": "/tools/assessment",
+      "destination": "/assess",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/assessment(?:/)?$"
+    },
+    {
+      "source": "/blog/:slug*",
+      "destination": "/news/:slug*",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/blog(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/images/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ],
+      "regex": "^/images(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    }
+  ],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/cases/[code]",
+      "regex": "^/api/cases/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcode": "nxtPcode"
+      },
+      "namedRegex": "^/api/cases/(?<nxtPcode>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/cases/[code]/documents",
+      "regex": "^/api/cases/([^/]+?)/documents(?:/)?$",
+      "routeKeys": {
+        "nxtPcode": "nxtPcode"
+      },
+      "namedRegex": "^/api/cases/(?<nxtPcode>[^/]+?)/documents(?:/)?$"
+    },
+    {
+      "page": "/api/cases/[code]/messages",
+      "regex": "^/api/cases/([^/]+?)/messages(?:/)?$",
+      "routeKeys": {
+        "nxtPcode": "nxtPcode"
+      },
+      "namedRegex": "^/api/cases/(?<nxtPcode>[^/]+?)/messages(?:/)?$"
+    },
+    {
+      "page": "/hungary/cities/[city]",
+      "regex": "^/hungary/cities/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcity": "nxtPcity"
+      },
+      "namedRegex": "^/hungary/cities/(?<nxtPcity>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/hungary/[slug]",
+      "regex": "^/hungary/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/hungary/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/legal/[slug]",
+      "regex": "^/legal/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/legal/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/news/[slug]",
+      "regex": "^/news/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/news/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/process/[slug]",
+      "regex": "^/process/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/process/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/services/[slug]",
+      "regex": "^/services/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/services/(?<nxtPslug>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/about",
+      "regex": "^/about(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/about(?:/)?$"
+    },
+    {
+      "page": "/admin",
+      "regex": "^/admin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin(?:/)?$"
+    },
+    {
+      "page": "/api/assess",
+      "regex": "^/api/assess(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/assess(?:/)?$"
+    },
+    {
+      "page": "/api/auth",
+      "regex": "^/api/auth(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth(?:/)?$"
+    },
+    {
+      "page": "/api/auth/logout",
+      "regex": "^/api/auth/logout(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/logout(?:/)?$"
+    },
+    {
+      "page": "/api/cases",
+      "regex": "^/api/cases(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cases(?:/)?$"
+    },
+    {
+      "page": "/api/chat",
+      "regex": "^/api/chat(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/chat(?:/)?$"
+    },
+    {
+      "page": "/api/health",
+      "regex": "^/api/health(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/health(?:/)?$"
+    },
+    {
+      "page": "/api/leads",
+      "regex": "^/api/leads(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/leads(?:/)?$"
+    },
+    {
+      "page": "/assess",
+      "regex": "^/assess(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/assess(?:/)?$"
+    },
+    {
+      "page": "/contact",
+      "regex": "^/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contact(?:/)?$"
+    },
+    {
+      "page": "/dashboard",
+      "regex": "^/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/expert",
+      "regex": "^/expert(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/expert(?:/)?$"
+    },
+    {
+      "page": "/faq",
+      "regex": "^/faq(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/faq(?:/)?$"
+    },
+    {
+      "page": "/hungary",
+      "regex": "^/hungary(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hungary(?:/)?$"
+    },
+    {
+      "page": "/login",
+      "regex": "^/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login(?:/)?$"
+    },
+    {
+      "page": "/mobile",
+      "regex": "^/mobile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mobile(?:/)?$"
+    },
+    {
+      "page": "/news",
+      "regex": "^/news(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/news(?:/)?$"
+    },
+    {
+      "page": "/partnership",
+      "regex": "^/partnership(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/partnership(?:/)?$"
+    },
+    {
+      "page": "/process",
+      "regex": "^/process(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/process(?:/)?$"
+    },
+    {
+      "page": "/robots.txt",
+      "regex": "^/robots\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/robots\\.txt(?:/)?$"
+    },
+    {
+      "page": "/services",
+      "regex": "^/services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/services(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    },
+    {
+      "page": "/testimonials",
+      "regex": "^/testimonials(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/testimonials(?:/)?$"
+    },
+    {
+      "page": "/tools",
+      "regex": "^/tools(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tools(?:/)?$"
+    },
+    {
+      "page": "/tools/calculator",
+      "regex": "^/tools/calculator(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tools/calculator(?:/)?$"
+    },
+    {
+      "page": "/tools/calendar",
+      "regex": "^/tools/calendar(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tools/calendar(?:/)?$"
+    },
+    {
+      "page": "/tools/checklist",
+      "regex": "^/tools/checklist(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tools/checklist(?:/)?$"
+    },
+    {
+      "page": "/tools/comparison",
+      "regex": "^/tools/comparison(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tools/comparison(?:/)?$"
+    },
+    {
+      "page": "/track",
+      "regex": "^/track(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/track(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
