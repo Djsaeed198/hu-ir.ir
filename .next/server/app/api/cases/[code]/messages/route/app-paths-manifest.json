@@ -1,0 +1,3 @@
+{
+  "/api/cases/[code]/messages/route": "app/api/cases/[code]/messages/route.js"
+}
